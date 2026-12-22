@@ -1,5 +1,5 @@
 /* Hallmark: scope app; surface: absolute; genre atmospheric; theme custom; redesign templates/index.html; copy: verbatim */
-@import "./faces.css";
+
 /* Hallmark · waive 7b · #FFFFFF on the studio navigation and main copy · the studio composer requires the specified white text for contrast */
 /* Hallmark · waive 39b · the complete gallery image is the activate target · splitting the studio gallery image would reduce the touch area */
 /* The composer sits above the template library. */
@@ -13,7 +13,7 @@
   --text: #ffffff;
   --muted: #a1a1aa;
   --border: #303033;
-  --font-ui: Inter, Geist, "Noto Sans", sans-serif;
+  --font-ui: "Golos Text", system-ui, sans-serif;
   --paper: #fff;
   --veil: #000a;
   --active: #460c14;
@@ -65,7 +65,7 @@ body[data-theme="light"] {
   --ring: var(--primary);
   --edge: var(--light-edge);
 }
-body[data-page] :is(.sidebar, header.top, footer.shell, #splash, .side-overlay),
+body[data-page] :is(.sidebar, header.top, footer.shell, .side-overlay),
 body[data-page]:not([data-page="legacy"]) #brief-home,
 body[data-page] main > section:not(.active):not(#brief-home),
 body[data-page] [hidden] {
@@ -924,8 +924,8 @@ body[data-page] #studio .vp-tools article small {
 }
 /* Hallmark · redesign templates/index.html · scope app · surface: absolute */
 :root {
-  --font-head: VPmanrope, Manrope, sans-serif;
-  --font-ui: VPinter, Inter, sans-serif;
+  --font-head: "Onest", "Golos Text", system-ui, sans-serif;
+  --font-ui: "Golos Text", system-ui, sans-serif;
   --mist: color-mix(in srgb, var(--text) 6%, transparent);
   --film: linear-gradient(transparent, rgba(0, 0, 0, 0.83));
   --lift: color-mix(in srgb, var(--primary) 28%, var(--surface));
@@ -1838,13 +1838,14 @@ body[data-theme="crimson"] #studio .cta:hover {
 }
 
 body[data-theme="crimson"] {
+  --wave-fallback: radial-gradient(ellipse at 25% 51%, #bd142f 0%, transparent 45%), radial-gradient(ellipse at 93% 55%, #ff432a 0%, #64081d 35%, #100309 62%);
   --signal-shade:linear-gradient(180deg,#090909 0%,#0c0409a1 25%,#31040c14 60%,#090909 100%),radial-gradient(ellipse 47% 70% at 50% 42%,#090709bf,transparent);
   --signal-flare:radial-gradient(ellipse at center,#f14c4c47,transparent 67%);
 }
 #vp-signal,#studio #vp-motion,body[data-page="home"][data-theme="crimson"]::before{display:none}
 body[data-page="home"][data-theme="crimson"] #vp-signal{
  display:block;position:absolute;inset:0 0 auto;height:555px;overflow:clip;pointer-events:none;
- background:var(--background);isolation:isolate
+ background:var(--wave-fallback);isolation:isolate
 }
 #vp-signal::before,#vp-signal::after{
  content:"";position:absolute;inset:0;
@@ -1875,4 +1876,41 @@ body[data-theme="crimson"] #studio #vp-motion{
 @media(prefers-reduced-motion:reduce){
  #vp-signal::before,#vp-signal::after{animation:none}
  body[data-theme="crimson"] #studio #vp-motion{display:none}
+}
+
+#studio-nav .wordmark {
+  font-weight: 850 !important;
+  letter-spacing: -.04em !important;
+}
+body[data-page] #studio .horizon h1 {
+  font-weight: 820 !important;
+  letter-spacing: -.042em !important;
+  line-height: 1.12;
+}
+body[data-page] #studio-nav nav button,
+body[data-page] #studio .vp-modes button,
+body[data-page] #studio .start-tools button,
+body[data-page] #studio .collection button,
+body[data-page] #studio-nav .vp-actions,
+body[data-page] #studio .provider {
+  font-weight: 600;
+}
+body[data-page] #studio .horizon .cta {
+  font-weight: 720;
+}
+body[data-page] #studio .horizon p,
+body[data-page] #studio #vp-text,
+body[data-page] #studio #vp-output pre {
+  font-weight: 460;
+  letter-spacing: .001em;
+}
+body[data-page] #studio .vp-tile strong {
+  font-family: var(--font-head);
+  font-weight: 730;
+}
+body[data-page] #settings-dialog :is(h2,h3) {
+  font-family: var(--font-head) !important;
+}
+body[data-page] #settings-dialog :is(button,select,label,p,small) {
+  font-family: var(--font-ui) !important;
 }

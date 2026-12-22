@@ -279,6 +279,8 @@ def extract_url(url, safe_fetch=None):
     kwargs={'stdin':subprocess.PIPE,'stdout':subprocess.PIPE,'stderr':subprocess.PIPE,'text':True,'encoding':'utf-8'}
     if os.name=='nt': kwargs['creationflags']=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     else: kwargs['start_new_session']=True
+    # The worker and its parent must agree on pipe encoding on Windows as well.
+    kwargs['env'] = dict(os.environ, PYTHONIOENCODING='utf-8')
     proc=subprocess.Popen([sys.executable,os.path.abspath(__file__),'--worker'],**kwargs)
     try: out,err=proc.communicate(json.dumps({'url':url}),timeout=MAX_SECONDS+8)
     except subprocess.TimeoutExpired:

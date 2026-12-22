@@ -42,7 +42,7 @@ def _get_photo(photo_id):
                 timeout=(3, 6),
                 allow_redirects=False,
                 stream=True,
-                headers={"User-Agent": "VibePromptAI/1.0 (https://vibeprompt-ai-eta.vercel.app/)"},
+                headers={"User-Agent": "VibePrompt/1.0 (https://vibeprompt-ai-eta.vercel.app/)"},
             ) as response:
                 if response.status_code != 200 or not response.headers.get("Content-Type", "").startswith("image/"):
                     continue

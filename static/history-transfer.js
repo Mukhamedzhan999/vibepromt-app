@@ -21,7 +21,7 @@ fileInput.addEventListener('change', async () => {
     const backup = JSON.parse(await file.text());
     if (backup?.format !== 'vibepromt-audits' || backup.version !== 1 ||
         !Array.isArray(backup.audits) || !backup.audits.every(isAudit)) {
-      throw new Error('VibePrompt AI тарих файлын таңдаңыз.');
+      throw new Error('VibePrompt тарих файлын таңдаңыз.');
     }
     const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
     const merged = new Map(existing.map(entry => [entry.id, entry]));

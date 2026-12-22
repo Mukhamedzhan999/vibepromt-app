@@ -182,7 +182,7 @@ def download_web_photo(url):
     try:
         deadline = time.monotonic() + 9
         with requests.get(url, stream=True, allow_redirects=False, timeout=(3, 5),
-                          headers={"User-Agent": "VibePromptAI/1.0 (public Wikimedia photo export)"}) as response:
+                          headers={"User-Agent": "VibePrompt/1.0 (public Wikimedia photo export)"}) as response:
             if response.status_code != 200 or not response.headers.get("Content-Type", "").startswith("image/"):
                 return None
             data = bytearray()
@@ -245,7 +245,7 @@ def render_plan(plan):
 
 def _write_pdf(title, rows, assets):
     with fitz.open() as document:
-        document.set_metadata({"title": title, "creator": "VibePrompt AI"})
+        document.set_metadata({"title": title, "creator": "VibePrompt"})
         for number, (row, (data, credit, source)) in enumerate(zip(rows, assets), 1):
             page = document.new_page(width=960, height=540)
             page.draw_rect(page.rect, color=None, fill=(0.96, 0.93, 0.88))
@@ -266,7 +266,7 @@ def _write_pdf(title, rows, assets):
                 _write(page, fitz.Rect(text_x + 14, 348, text_x + 404, 370), "Фото туралы", 11, "#79513A", bold=True)
                 _write(page, fitz.Rect(text_x + 14, 374, text_x + 404, 472), row["caption"], 15, "#16263D")
             page.draw_line((52, 497), (908, 497), color=(0.65, 0.54, 0.46), width=0.75)
-            _write(page, fitz.Rect(52, 501, 280, 525), "VibePrompt AI", 10, "#79513A", bold=True)
+            _write(page, fitz.Rect(52, 501, 280, 525), "VibePrompt", 10, "#79513A", bold=True)
             _write(page, fitz.Rect(853, 501, 908, 525), f"{number} / {len(rows)}", 10, "#79513A")
         pdf = document.tobytes(garbage=4, deflate=True)
     with fitz.open(stream=pdf, filetype="pdf") as exported:

@@ -82,7 +82,7 @@ function setCopied(copied) {
  copy.setAttribute('aria-label',label);
  copy.title=label;
  copyLabel.textContent=copied?'Код көшірілді':'Код дайын';
- copyHint.textContent=copied?'Оны VibePrompt AI-дағы Chrome аудитіне қойыңыз.':'Кодты көшіріп алыңыз.';
+ copyHint.textContent=copied?'Оны VibePrompt-тағы Chrome аудитіне қойыңыз.':'Кодты көшіріп алыңыз.';
 }
 
 capture.addEventListener('click',async()=>{

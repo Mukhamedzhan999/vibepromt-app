@@ -304,7 +304,7 @@ function navbar() {
     '<div class="vp-bar">' +
     btn(
       "home",
-      '<b class="vp-logo"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path fill="currentColor" d="M1 5h8l7 15L23 5h8L20 28h-8zM12 5h8l-4 9z"/></svg></b>VibePrompt AI',
+      '<b class="vp-logo"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path fill="currentColor" d="M1 5h8l7 15L23 5h8L20 28h-8zM12 5h8l-4 9z"/></svg></b>VibePrompt',
       "",
       "wordmark",
     ) +
@@ -1832,14 +1832,16 @@ document.querySelectorAll("[data-mode]").forEach((el) =>
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
-hideSplash();
 footer();
 const settings = q("settings-dialog");
 settings
   .querySelector(".settings-header")
   .insertAdjacentHTML("afterbegin", backButton("returnSettings"));
 settings.querySelector(".vp-back").onclick = () => settings.close();
+// A document launch always starts in Studio. In-app back and forward still restore views.
+stack.replaceState({}, "", "#/home");
 restore();
+finishLaunch();
 fetch("/static/studio/trends.json")
   .then((r) => r.json())
   .then((data) => {
