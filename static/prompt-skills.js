@@ -170,11 +170,11 @@
       ? L(
           alternating
             ? "Бірінші бөлімнен бастап 1, 3, 5… бөлімдерге бір-бірден.|По одному в разделах 1, 3, 5… начиная с первого экрана.|One in sections 1, 3, 5… starting with the hero."
-            : "Алғашқы экран мен әр мазмұнды бөлімге бір-бірден.|По одному на первом экране и в каждом смысловом разделе.|One in the hero and each substantive section.",
+            : "Алғашқы экранға және әр негізгі бөлімге бір суреттен қос.|По одному на первом экране и в каждом смысловом разделе.|One in the hero and each substantive section.",
         )
       : alternating
         ? L(
-            "Тақ беттерде бір-бірден, жұп беттерде мәтін мен кесте. Беттер|По одному на нечётных страницах, на чётных текст и таблицы. Страницы|One on odd pages, even pages use text and tables. Pages",
+            "Тақ беттерге бір суреттен қос. Жұп беттерде мәтін мен кесте бер. Сурет қойылатын беттер —|По одному на нечётных страницах, на чётных текст и таблицы. Страницы|One on odd pages, even pages use text and tables. Pages",
           ) +
           " " +
           (x.count
@@ -193,7 +193,7 @@
             "AI арқылы тақырыпқа сай түпнұсқа иллюстрациялар жаса. Жарық, ракурс пен түстер бір стильде болсын.|Создай оригинальные AI-иллюстрации с единым освещением, ракурсом и палитрой.|Generate original AI artwork with consistent lighting, camera and palette.",
           )
         : L(
-            "Интернеттен нақты фото тауып, файлдың өзін кірістір. Тақырып, орын мен кезең бойынша ізде. Мысалы, Wikimedia Commons немесе Unsplash. Автор мен дереккөзді көрсет.|Найди и вставь реальные фотографии из интернета. Ищи по объекту, месту и периоду, например в Wikimedia Commons или Unsplash. Укажи автора и источник.|Find and embed real web photographs. Search by subject, location and period, for example on Wikimedia Commons or Unsplash. Credit the creator and source.",
+            "Интернеттен нақты фото тауып, файлдың өзін кірістір. Тақырып, орын мен кезең бойынша ізде. Wikimedia Commons пен Unsplash қорларын қара. Автор мен дереккөзді көрсет.|Найди и вставь реальные фотографии из интернета. Ищи по объекту, месту и периоду, например в Wikimedia Commons или Unsplash. Укажи автора и источник.|Find and embed real web photographs. Search by subject, location and period, for example on Wikimedia Commons or Unsplash. Credit the creator and source.",
           );
     return [
       source,
@@ -213,7 +213,7 @@
         ),
     ]
       .filter(Boolean)
-      .join(" ");
+      .join("\n");
   }
 
   function craft(site, x, L) {
@@ -286,8 +286,21 @@
     const palette = Object.values(preset.palette)
       .map((c, i) => roles[i] + " " + c)
       .join(", ");
+    const direction = {
+      editorial_warm:
+        "Басылымның жиегін кең қалдыр. Датаны мыс түспен, тарау атауын қою көкпен белгіле. Дереккөзді тиісті үзіндіге жақын қой.|Оставь широкие поля. Выдели даты медным цветом, разделы тёмно-синим. Поставь источник рядом с цитатой.|Use generous editorial margins, copper dates and navy chapter titles. Keep citations beside their excerpts.",
+      tech_dark:
+        "Қою фонда өнімді қолдану ретін солдан оңға көрсет. Жасыл түсті расталған нәтижеге, индигоны белсенді қадамға қалдыр.|Покажи процесс слева направо на тёмном фоне. Зелёным отметь подтверждённый результат, индиго — активный шаг.|Map the workflow left to right on a dark canvas. Use green for confirmed results and indigo for the current step.",
+      corporate_clean:
+        "Шешімге әсер ететін санды бірінші көрсет. Кестеде мәндерді оңға туралап, негізгі айырманы көкпен белгіле.|Начни с показателя, влияющего на решение. Выровняй числа справа и выдели ключевое различие синим.|Lead with the decision metric, align table values on the right and highlight the meaningful difference in blue.",
+      clinical_fresh:
+        "Бақылау мен қорытындыны бөлек көрсет. Ақ фонда деректерді, ашық жасыл фонда түсіндірмені бер.|Отдели наблюдение от вывода. Размести данные на белом, пояснение на светло-зелёном.|Separate observation from interpretation. Set measurements on white and explanations on mint.",
+      modern_bold:
+        "Негізгі жұмысты кең форматта таныстыр. Қысқа тақырыпты сол жаққа турала. Екпін түсін тек басты әрекетке немесе негізгі ойға қолдан.|Покажи главное произведение в широком формате. Выровняй короткий заголовок слева. Оставь акцент для главного действия или вывода.|Give the signature work a wide composition. Align concise headings left and reserve the accent for the main action or takeaway.",
+    };
     const design = [
-      palette,
+      palette + ".",
+      x.tier === "full" && L(direction[preset.id]),
       L("Тақырып|Заголовки|Headings") +
         " — " +
         (heading === "Plus Jakarta Sans" && x.output !== "en"
@@ -299,6 +312,12 @@
         body +
         (mono ? ", " + L("код|код|code") + " — " + mono : "") +
         ".",
+      !site &&
+        x.tier !== "short" &&
+        L("Бет пішімі|Формат страницы|Page format") +
+          " — " +
+          (/\bA4\b/iu.test(x.raw) ? "A4" : x.ratio) +
+          ".",
       x.output === "kk" &&
         L(
           "Қазақ әріптерін тексер, қажет болса Noto Sans қолдан.|Проверь казахские буквы, при необходимости подключи Noto Sans.|Check Kazakh glyphs and use Noto Sans as fallback.",
@@ -366,11 +385,8 @@
         "Берілген атаулар мен дәйексөздерді сақта. Нақты деректерге сүйен, болжамды белгіле.|Сохрани имена и цитаты, опирайся на факты и отмечай допущения.|Preserve names and quotes. Ground claims in evidence and label assumptions.",
       ),
       L(
-        "Барлық көрінетін мәтіннің тілі|Язык всех надписей и текста|Write all visible copy",
-      ) +
-        " — " +
-        L(language[x.output]) +
-        ".",
+        "Барлық мәтінді, соның ішінде тақырыптар мен түсіндірмелерді де @ жаз.|Напиши весь текст, включая заголовки и подписи, @.|Write all visible text, including titles and captions, @.",
+      ).replace("@", L(language[x.output])),
     ]
       .filter(Boolean)
       .join(" ");
