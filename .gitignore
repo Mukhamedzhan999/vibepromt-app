@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+.env
+.env.local
+.venv/
+.vercel/
+node_modules/
+.hallmark/
+studio-*.jpg
+result.jpg
+settings.jpg
+report.jpg

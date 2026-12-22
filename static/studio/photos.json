@@ -1,0 +1,20 @@
+{
+  "license": "https://unsplash.com/license",
+  "originals": [
+    "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05",
+    "https://images.unsplash.com/photo-1546435770-a3e426bf472b",
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+    "https://images.unsplash.com/photo-1473448912268-2022ce9509d8",
+    "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634",
+    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
+    "https://images.unsplash.com/photo-1519608487953-e999c86e7455",
+    "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
+    "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b"
+  ],
+  "alpine.jpg": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4",
+  "signal.jpg": "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4"
+}

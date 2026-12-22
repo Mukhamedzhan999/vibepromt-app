@@ -1,0 +1,42 @@
+@font-face {
+  font-family: VPmanrope;
+  src: url("./fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-03FF, U+2000-2FFF;
+}
+@font-face {
+  font-family: VPmanrope;
+  src: url("./fonts/manrope-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+@font-face {
+  font-family: VPmanrope;
+  src: url("./fonts/manrope-cyrillic-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0460-048F, U+0492-052F;
+}
+@font-face {
+  font-family: VPinter;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-03FF, U+2000-2FFF;
+}
+@font-face {
+  font-family: VPinter;
+  src: url("./fonts/inter-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+@font-face {
+  font-family: VPinter;
+  src: url("./fonts/inter-cyrillic-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0460-048F, U+0492-052F;
+}

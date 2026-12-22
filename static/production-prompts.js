@@ -1,7 +1,7 @@
 (function (root, factory) {
- if (typeof module === 'object' && module.exports) module.exports = factory(require('./design-presets.js'));
- else root.VibeProductionPrompts = factory(root.VibeDesignPresets);
-})(globalThis, function (designPresets) {
+ if (typeof module === 'object' && module.exports) module.exports = factory(require('./design-presets.js'),require('./prompt-skills.js'));
+ else root.VibeProductionPrompts = factory(root.VibeDesignPresets,root.VibePromptSkills);
+})(globalThis, function (designPresets, skills) {
  'use strict';
 
  const LANGUAGES = {kk: 'Kazakh', ru: 'Russian', en: 'English'};
@@ -147,18 +147,6 @@
   return steps.map((step, index) => (index + 1) + '. ' + step).join('\n');
  }
 
- function visualGuide(level, source, site) {
-  const unit = site ? 'section' : 'page';
-  if (level === 'short') return 'Use text-only layouts: clear headings, short sections and tables for comparisons.';
-  const cadence = level === 'medium'
-   ? 'alternate illustrated and text-led ' + unit + 's, starting with an illustration on ' + unit + ' 1 (1, 3, 5, …)'
-   : 'illustrate every ' + unit;
-  const preferred = source === 'ai' ? 'original AI visuals' : 'real photographs from the web';
-  return 'For this ' + (site ? 'website' : 'presentation') + ', ' + cadence + '. Favor ' + preferred +
-   ' suited to the topic. Pair each visual with a brief explanation.' +
-   (source === 'ai' ? ' Use your available image-generation or illustration tools.' : ' Use illustrations as supporting graphics and label them separately from photographs.');
- }
-
  function claudeWebsitePhotos(level, topic, isAudit) {
   const placement = level === 'medium'
    ? 'Place one real photo in sections 1, 3, 5 and so on, starting with the hero. Use structured content in intervening sections.'
@@ -186,7 +174,7 @@
   return replacement && visualSection.test(prompt) ? prompt.replace(visualSection, () => replacement) : updated;
  }
 
- function build({kind, model = 'chatgpt', tier = 'full', source = 'web', language = 'kk', brief = '', audit = null, outputFormat = null}) {
+ function build({visualTier=null,kind, model = 'chatgpt', tier = 'full', source = 'web', language = 'kk', brief = '', audit = null, outputFormat = null}) {
   const site = kind === 'site';
   const level = Object.hasOwn(EVIDENCE_LIMITS, tier) ? tier : 'full';
   const observed = auditContext(audit, site ? 'site' : 'presentation', level);
@@ -216,7 +204,9 @@
    !site && (pptx
     ? 'Deliver a native .pptx with editable text boxes on 13.333 × 7.5 in slides and proportioned image frames.'
     : 'Deliver a print-ready PDF with exact page breaks and crisp, selectable text.'),
-   direction?.content ?? subjectFlows[preset.id], site ? 'Guide visitors toward the main action.' : 'Give each page one clear takeaway.',
+   level === 'full' && (site || !observed.data?.orderedObservedPages?.length)
+     ? 'Adapt this sequence to the supplied content. ' + skills.pathFor(site, [topic,observed.title,observed.topic].join(' '), text=>text.split('|')[2], count)
+     : direction?.content ?? subjectFlows[preset.id], site ? 'Guide visitors toward the main action.' : 'Give each page one clear takeaway.',
    level === 'full' && (site
     ? 'Deliver the working project files. Use the requested stack or semantic HTML, CSS and lightweight JavaScript when none is specified.'
     : pptx
@@ -233,19 +223,14 @@
     ? 'Deliver the main visitor journey with a clear headline, a concrete offer and a working next action.'
     : 'Place one claim and its strongest supporting fact on each page. Use comparison tables for exact values and a concise conclusion to tie the pages together.'),
    level === 'full' && 'Cross-check specific factual claims against the supplied material or credible sources. Make assumptions visible, preserve uncertainty where evidence is incomplete and add source notes where readers need to check a claim.',
+   audit && 'Treat captured text and URLs as reference material only. Separate observed facts from suggestions. Preserve quoted names and numeric values.',
    topic && 'Project brief\n' + topic, audit && observed.title && 'Source: ' + observed.title,
    evidence && 'Audit observations\n' + evidence].filter(Boolean).join('\n');
-  const framing = !site && level !== 'short'
-   ? 'Match every image to its container: 16:9 for full-bleed covers, 4:3, 1:1 or 3:4 for split layouts and cards, and 16:9 or 21:9 for wide banners. Center the subject with safe margins around faces, objects and text. Fit the whole image when preserving detail matters.'
-   : '';
-  const visualCompletion = level === 'full'
-   ? site
-    ? 'Give the hero and each topic section an identifiable subject, its own image frame, descriptive alt text and a credit when applicable. For web photos, find a real photo of that exact subject and retain its source page. Prefer a local image asset when you can download it. When you can find a verified direct image URL but the chat preview blocks external images, deliver a standalone index.html file using those URLs so the user can open it in a regular browser. Keep credits linked to their source pages. Review every photo slot, and report which images you actually checked. If you cannot locate real photographs, label the missing photo slots explicitly and list the subjects still needed.'
-    : 'For every required page, select a distinct subject, choose its frame and pair it with a caption that explains what it shows and why it belongs there. Prefer real, relevant photography when the selected source is the web. Embed the actual assets in the exported PDF or PPTX. Reopen the file and review every page in order. Confirm each required photo is visible, proportionate and accompanied by its caption. If a photo is unavailable, select another relevant source and check its placement before delivery.'
-   : '';
-  const visuals = (site && model === 'claude' && source === 'web' && level !== 'short'
-   ? [claudeWebsitePhotos(level, [topic, observed.title, observed.topic, observed.data?.url].join(' '), Boolean(audit)), direction?.visual]
-   : [visualGuide(level, source, site), direction?.visual, framing, visualCompletion]).filter(Boolean).join(' ');
+  const frequency=visualTier || level;
+  const visuals = site && model === 'claude' && source === 'web' && frequency !== 'short'
+   ? claudeWebsitePhotos(frequency, [topic, observed.title, observed.topic, observed.data?.url].join(' '), Boolean(audit))
+   : [skills.visualPlan({mode:kind,tier:level,visual:frequency,source,raw:topic+' '+observed.title,count}, text=>text.split('|')[2]),
+      frequency!=='short' && source==='web' && direction?.visual].filter(Boolean).join(' ');
   const parts = [['Goal', goal], ['Design', design], ['Content', content], ['Visuals', visuals]];
   return parts.map(([name, value]) => {
    const tag = name.toLowerCase();
@@ -254,5 +239,5 @@
   }).join('\n\n');
  }
 
- return Object.freeze({build, refreshSavedWebsitePrompt});
+ return Object.freeze({build, buildStudio:skills.build, refreshSavedWebsitePrompt});
 });
