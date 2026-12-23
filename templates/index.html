@@ -6,7 +6,7 @@
 <link rel="preload" href="/static/studio/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/studio/signal.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/static/studio/faces.css?v=5">
-<link rel="modulepreload" href="/static/studio/ui.js?v=5">
+<link rel="modulepreload" href="/static/studio/ui.js?v=6">
 <link rel="modulepreload" href="/static/studio/catalog.js">
 <link rel="modulepreload" href="/static/studio/engine.js">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" async></script>
@@ -685,7 +685,7 @@ body .sidebar :is(#new-audit,#side-audit,#side-lab,#open-settings)[aria-current=
  border-inline-start-color:var(--theme-accent,var(--purple));
 }
 </style>
-<link rel="manifest" href="/static/manifest.webmanifest?v=5"><meta name="theme-color" content="#090909"><link rel="apple-touch-icon" href="/static/vibeprompt-v-192.png?v=5"><noscript><style>.splash{display:none}</style></noscript><link rel="icon" type="image/png" sizes="192x192" href="/static/vibeprompt-v-192.png?v=5"><meta name="apple-mobile-web-app-title" content="VibePrompt"><link rel="stylesheet" href="/static/studio/studio.css?v=5"></head>
+<link rel="manifest" href="/static/manifest.webmanifest?v=5"><meta name="theme-color" content="#090909"><link rel="apple-touch-icon" href="/static/vibeprompt-v-192.png?v=5"><noscript><style>.splash{display:none}</style></noscript><link rel="icon" type="image/png" sizes="192x192" href="/static/vibeprompt-v-192.png?v=5"><meta name="apple-mobile-web-app-title" content="VibePrompt"><link rel="stylesheet" href="/static/studio/studio.css?v=6"></head>
 <body class="brief-mode">
 <div id="splash" class="splash" role="status" aria-label="VibePrompt жүктелуде">
 <div class="splash-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
@@ -763,10 +763,17 @@ const launchRetry = setTimeout(()=>{
 </div>
 </fieldset><p class="prompt-size-note">Промптты көшіріп, AI бетіне қойыңыз. PDF болса, бастапқы файлды да тіркеңіз.</p><pre id="brief-output"></pre></div></section>
 <section id="audit" class="audit active">
-<div class="hero"><div class="eyebrow"><span class="dot"></span> ИНТЕРФЕЙСТІ АҚЫЛДЫ ТАЛДАУ</div><h1>Жақсы дизайн кездейсоқ<br><span>пайда болмайды.</span></h1><p>Сайтыңызды немесе PDF макетіңізді талдап, нақты ұсыныстар мен дайын AI промпт алыңыз.</p></div>
-<div class="layout"><section class="card input-card"><div class="card-head"><div><h2>Жаңа аудит</h2><p>Талдау үшін дереккөзді таңдаңыз</p></div><span class="step">01 / 02</span></div>
-<form id="audit-form"><div class="tabs" role="group" aria-label="Дереккөз түрі"><button type="button" class="active" data-mode="URL">↗ &nbsp; Сайт / PDF сілтемесі</button><button type="button" data-mode="PDF">▤ &nbsp; PDF құжат</button></div>
-<div id="url-field"><label class="label" for="url">САЙТ МЕКЕНЖАЙЫ <span>URL</span></label><div class="urlbox"><span class="chain">↗</span><input id="url" name="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="youtube.com немесе example.com/page" autocomplete="url"></div><details class="card" style="margin-top:15px;padding:14px">
+<div class="hero audit-intro">
+ <h1>Сайт пен PDF талдауы</h1>
+ <p>Сілтеме беріңіз немесе PDF жүктеңіз. Дизайн бағасын, нақты ұсыныстар мен түзету промптын алыңыз.</p>
+</div>
+<div class="layout"><section class="card input-card">
+<form id="audit-form">
+ <div class="tabs" role="group" aria-label="Дереккөз түрі">
+  <button type="button" class="active" data-mode="URL" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Сілтеме</button>
+  <button type="button" data-mode="PDF" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M8 13h8M8 17h6"/></svg>PDF құжат</button>
+ </div>
+<div id="url-field"><label class="label" for="url">Сайт немесе PDF сілтемесі</label><div class="urlbox"><span class="chain">↗</span><input id="url" name="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="youtube.com немесе example.com/page" autocomplete="url"></div><details class="card" style="margin-top:15px;padding:14px">
  <summary style="cursor:pointer;font-weight:700">Chrome-да ашылған бетті талдау</summary>
  <a class="copy chrome-download" download="VibePrompt-Chrome.zip" href="/downloads/VibePrompt-Chrome.zip">
   <span>Chrome кеңейтімін жүктеу</span>
@@ -780,8 +787,8 @@ const launchRetry = setTimeout(()=>{
  <button type="button" id="run-chrome-import" class="copy">Код арқылы талдау</button>
  <p class="note" role="status" id="chrome-audit-status"></p>
 </details></div>
-<div id="pdf-field" class="hidden"><div class="label">PDF ҚҰЖАТЫ <span>30 МБ-ҚА ДЕЙІН</span></div><div class="pdf-file-shell"><label class="drop" id="drop"><span class="drop-icon">⇧</span><span><strong>Файлды осында тастаңыз немесе таңдаңыз</strong><small id="file-label">PDF · ең көбі 30 МБ</small></span><input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="file-label file-error"></label><button class="remove-pdf" id="remove-pdf" type="button" title="Файлды алып тастау" aria-label="PDF файлын алып тастау" hidden>×</button></div><p id="file-error" class="error" role="alert"></p></div>
-<label class="label" for="goal">ЖОБА МАҚСАТЫ <span>МІНДЕТТІ ЕМЕС</span></label><textarea id="goal" name="prompt" maxlength="5000" placeholder="Мысалы: студенттерге арналған ыңғайлы платформа жасағым келеді..."></textarea><button class="primary" id="submit" type="submit">Аудитті бастау <span>↗</span></button><div id="pdf-progress" class="progress-box hidden"><ol id="pdf-steps" class="pdf-steps">
+<div id="pdf-field" class="hidden"><div class="label">PDF құжаты <span>30 МБ дейін</span></div><div class="pdf-file-shell"><label class="drop" id="drop"><span class="drop-icon">⇧</span><span><strong>Файлды осында тастаңыз немесе таңдаңыз</strong><small id="file-label">PDF · ең көбі 30 МБ</small></span><input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="file-label file-error"></label><button class="remove-pdf" id="remove-pdf" type="button" title="Файлды алып тастау" aria-label="PDF файлын алып тастау" hidden>×</button></div><p id="file-error" class="error" role="alert"></p></div>
+<label class="label" for="goal">Талдау мақсаты <span>Міндетті емес</span></label><textarea id="goal" name="prompt" maxlength="5000" placeholder="Мысалы, мәтіннің оқылуын және түстердің үйлесімін тексеріңіз."></textarea><button class="primary" id="submit" type="submit">Аудитті бастау <span>↗</span></button><div id="pdf-progress" class="progress-box hidden"><ol id="pdf-steps" class="pdf-steps">
 <li>Файл жүктелуде</li><li>Мәтін мен құрылым оқылуда</li><li>Аудит нәтижесі дайындалуда</li>
 </ol><strong id="pdf-progress-text" aria-live="polite"></strong><progress id="pdf-progress-bar" class="progress-bar" aria-label="PDF талдау барысы" max="100"></progress></div><button type="button" id="stop-audit" class="copy audit-stop" hidden>Тексеруді тоқтату</button><p class="micro">✧ &nbsp; Браузерлік талдау · Нақты дәлелдер · Дайын промпт</p><div id="error" class="error" role="alert"></div></form></section>
 <section class="card preview" id="preview"><div class="preview-top"><strong>Талдау көрінісі</strong><span class="live"><span class="dot"></span> ТІКЕЛЕЙ ТАЛДАУ</span></div><div class="mock"><div class="mock-bar"><i></i><i></i><i></i><div class="mock-address">vibeprompt / талдау</div></div><div class="laser"></div><div class="mock-body" aria-live="polite"><img id="preview-shot" class="hidden" alt="Талданған беттің көрінісі" style="max-width:100%;max-height:190px;object-fit:contain;border:1px solid #34394b;border-radius:8px;margin-bottom:10px"><div class="scan-icon" id="scan-icon">⌁</div><strong id="preview-title">Талдауға дайын</strong><p id="preview-desc">Дереккөзді қосыңыз. Нәтижелеріңіз осы жерде пайда болады.</p></div><div class="mock-stats"><div><b id="stat-score">—</b><span>ТЕКСЕРУ ҰПАЙЫ</span></div><div><b id="stat-class">—</b><span>ЖІКТЕУ</span></div><div><b>06</b><span>КӨРСЕТКІШ</span></div></div></div></section></div>
@@ -890,7 +897,9 @@ document.addEventListener('keydown',event=>{
 });
 $('#side-audit').addEventListener('click',()=>{view('audit');closeMenu()});$('#side-lab').addEventListener('click',()=>{view('academic');closeMenu()});
 $('#new-audit').addEventListener('click',()=>{document.body.classList.add('brief-mode');syncSidebarNavigation();closeMenu();window.scrollTo(0,0);$('#brief-text').focus()});
-let preferences={};try{preferences=JSON.parse(localStorage.getItem('vibe-preferences')||'{}')}catch{};if(['chatgpt','gemini','claude'].includes(preferences.ai))promptModel=preferences.ai;
+let preferences={};try{preferences=JSON.parse(localStorage.getItem('vibe-preferences')||'{}')}catch{}
+if (!preferences || typeof preferences !== 'object' || Array.isArray(preferences)) preferences={};
+if(['chatgpt','gemini','claude'].includes(preferences.ai))promptModel=preferences.ai;
 function savePreferences(){try{localStorage.setItem('vibe-preferences',JSON.stringify(preferences))}catch{}}
 function applyTextScale(value=preferences.scale||'100'){
  const scale=['90','100','120','150'].includes(value)?value:'100';
@@ -989,7 +998,7 @@ const uiTranslations={
 "PDF · ең көбі 30 МБ":["PDF · до 30 МБ","PDF · up to 30 MB"],
 "Файлды алып тастау":["Убрать файл","Remove file"],
 "PDF файлын алып тастау":["Убрать PDF","Remove PDF"],
-"Мысалы: студенттерге арналған ыңғайлы платформа жасағым келеді...":["Например: нужна удобная платформа для студентов…","For example: I want a platform that’s easy for students to use…"],
+"Мысалы, мәтіннің оқылуын және түстердің үйлесімін тексеріңіз.":["Например: нужна удобная платформа для студентов…","For example: I want a platform that’s easy for students to use…"],
 "Файл жүктелуде":["Загрузка файла","Uploading file"],
 "Мәтін мен құрылым оқылуда":["Чтение текста и структуры","Reading text and structure"],
 "Аудит нәтижесі дайындалуда":["Подготовка результатов аудита","Preparing audit results"],
@@ -1060,6 +1069,17 @@ const uiTranslations={
 'Баптаулар осы браузерде сақталады. Тегін сервер қайта іске қосылса, аудит тарихы өшуі мүмкін.':['Настройки сохраняются в этом браузере. История может исчезнуть после перезапуска бесплатного сервера.','Settings are saved in this browser. History may be lost when the free server restarts.'],
 'Жаңа аудит':['Новый аудит','New audit'], 'Аудит':['Аудит','Audit'], 'Оқытушы режимі':['Режим преподавателя','Teaching mode'], 'СОҢҒЫ АУДИТТЕР':['ПОСЛЕДНИЕ АУДИТЫ','RECENT AUDITS'], 'Әзірге аудит жоқ.':['Аудитов пока нет.','No audits yet.'], 'Тарихта нәтиже мәтіні емес, аудит туралы қысқаша дерек сақталады.':['В истории сохраняются сведения об аудите, а не полный результат.','History stores audit details, not the full result.'],
 'ИНТЕРФЕЙСТІ АҚЫЛДЫ ТАЛДАУ':['ИНТЕЛЛЕКТУАЛЬНЫЙ АНАЛИЗ ИНТЕРФЕЙСА','INTELLIGENT INTERFACE ANALYSIS'], 'Жақсы дизайн кездейсоқ':['Хороший дизайн','Good design'], 'пайда болмайды.':['не возникает случайно.','is intentional.'], 'Сайтыңызды немесе PDF макетіңізді талдап, нақты ұсыныстар мен дайын AI промпт алыңыз.':['Проанализируйте сайт или PDF и получите рекомендации и AI-промпт.','Analyze a website or PDF and receive recommendations and an AI prompt.'], 'Талдау үшін дереккөзді таңдаңыз':['Выберите источник для анализа','Choose a source to analyze'], 'Сайт / PDF сілтемесі':['Ссылка на сайт / PDF','Website / PDF link'], 'PDF құжат':['Документ PDF','PDF document'], 'САЙТ МЕКЕНЖАЙЫ':['АДРЕС САЙТА','WEBSITE ADDRESS'], 'PDF ҚҰЖАТЫ':['ДОКУМЕНТ PDF','PDF DOCUMENT'], '30 МБ ДЕЙІН · БЕТ САНЫ ШЕКТЕЛМЕГЕН':['ДО 30 МБ · ЧИСЛО СТРАНИЦ НЕ ОГРАНИЧЕНО','UP TO 30 MB · NO PAGE LIMIT'], 'Файлды осында тастаңыз немесе таңдаңыз':['Перетащите или выберите файл','Drop or choose a file'], 'ЖОБА МАҚСАТЫ':['ЦЕЛЬ ПРОЕКТА','PROJECT GOAL'], 'МІНДЕТТІ ЕМЕС':['НЕОБЯЗАТЕЛЬНО','OPTIONAL'], 'Аудитті бастау':['Начать аудит','Start audit'], 'Талдау көрінісі':['Обзор анализа','Analysis preview'], 'ТІКЕЛЕЙ ТАЛДАУ':['АНАЛИЗ','LIVE ANALYSIS'], 'Талдауға дайын':['Готово к анализу','Ready to analyze'], 'Дереккөзді қосыңыз. Нәтижелеріңіз осы жерде пайда болады.':['Добавьте источник. Здесь появятся результаты.','Add a source. Results will appear here.'], 'ТЕКСЕРУ ҰПАЙЫ':['ОЦЕНКА','AUDIT SCORE'], 'ЖІКТЕУ':['КЛАССИФИКАЦИЯ','CLASSIFICATION'], 'КӨРСЕТКІШ':['ПОКАЗАТЕЛЕЙ','METRICS'], '02 / ТАЛДАУ НӘТИЖЕСІ':['02 / РЕЗУЛЬТАТЫ АНАЛИЗА','02 / ANALYSIS RESULTS'], 'Дизайнды тереңірек түсініңіз':['Узнайте больше о дизайне','Understand your design'], 'Тексеру ұпайы':['Оценка аудита','Audit score'], 'Көрсеткіштер профилі':['Профиль показателей','Metrics profile'], 'Түс палитрасы':['Цветовая палитра','Color palette'], 'ПРОМПТ ҚҰРАСТЫРУ':['СОЗДАНИЕ ПРОМПТА','PROMPT BUILDER'], 'Жақсартуға арналған промпт':['Промпт для улучшения','Improvement prompt'], 'Барлығын көшіру':['Копировать всё','Copy all'], 'Толық промпт':['Полный промпт','Full prompt'], 'Толық промптты көшіру':['Копировать полный промпт','Copy full prompt'], 'ҰСЫНЫСТАР':['РЕКОМЕНДАЦИИ','RECOMMENDATIONS'], 'Неге назар аудару керек?':['На что обратить внимание?','What needs attention?'], 'ДАЙЫН КОД':['ГОТОВЫЙ КОД','READY CODE'], 'CSS түзету үлгісі':['Пример исправления CSS','CSS repair example'], 'СОҢҒЫ ӘРЕКЕТТЕР':['ПОСЛЕДНИЕ ДЕЙСТВИЯ','RECENT ACTIVITY'], 'Аудит тарихы':['История аудитов','Audit history']};
+Object.assign(uiTranslations,{
+ 'Сайт пен PDF талдауы':['Анализ сайта и PDF','Website and PDF review'],
+ 'Сілтеме беріңіз немесе PDF жүктеңіз. Дизайн бағасын, нақты ұсыныстар мен түзету промптын алыңыз.':['Вставьте ссылку или загрузите PDF. Получите оценку дизайна, рекомендации и промпт для доработки.','Paste a link or upload a PDF for a design score, recommendations and a prompt to improve your work.'],
+ 'Сілтеме':['Ссылка','Link'],
+ 'Сайт немесе PDF сілтемесі':['Ссылка на сайт или PDF','Website or PDF link'],
+ 'Талдау мақсаты':['Цель проверки','Review goal'],
+ 'Міндетті емес':['Необязательно','Optional'],
+ 'PDF құжаты':['PDF-документ','PDF document'],
+ '30 МБ дейін':['До 30 МБ','Up to 30 MB'],
+ 'Мысалы, мәтіннің оқылуын және түстердің үйлесімін тексеріңіз.':['Например, проверьте читаемость текста и сочетание цветов.','For example, check readability and the color palette.']
+});
 function uiLanguage(){
  return ['kk','ru','en'].includes(preferences.lang)?preferences.lang:'kk';
 }
@@ -1096,9 +1116,16 @@ function applyLanguage(){
   });
  });
 }
+// Migrate the previous violet/blue default once. Subsequent selections are explicit.
+if (preferences.workspacePalette !== 1) {
+  if (!preferences.theme || ['dark','navy','studio'].includes(preferences.theme)) {
+    preferences.theme='crimson';
+  }
+  preferences.workspacePalette=1;
+  savePreferences();
+}
 function applyTheme(){
- // Existing “dark” preferences keep their original appearance under Қою көк.
- const theme=['black','navy','warm','light','burgundy','studio','crimson'].includes(preferences.theme)?preferences.theme:preferences.theme==='dark'?'navy':'crimson';
+ const theme=['black','navy','warm','light','burgundy','studio','crimson'].includes(preferences.theme)?preferences.theme:'crimson';
  document.body.dataset.theme=theme;
  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.body).getPropertyValue('--theme-bg').trim();
 }
@@ -2004,4 +2031,4 @@ $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{if(current)copyWith
 $('#settings-dialog').addEventListener('close',syncSidebarNavigation);
 syncSidebarNavigation();
 $$('.page-reload').forEach(button=>button.addEventListener('click',()=>location.reload()));
-</script><script>if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(()=>{});</script><script type="module" src="/static/studio/ui.js?v=5"></script></body></html>
+</script><script>if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(()=>{});</script><script type="module" src="/static/studio/ui.js?v=6"></script></body></html>

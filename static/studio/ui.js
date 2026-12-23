@@ -358,6 +358,10 @@ function navbar() {
           }[page] || projects,
         ) +
         "</span>";
+  if (page !== "home") {
+    trail.append(motionButton);
+    setMotion();
+  }
   if (!trail.isConnected) {
     root.before(trail);
     trail.onclick = action;
@@ -476,9 +480,13 @@ signal.id = "vp-signal";
 signal.setAttribute("aria-hidden", "true");
 nav.before(signal);
 let paused = read("vp-signal-paused", false) === true;
+const motionButton = document.createElement("button");
+motionButton.id = "vp-motion";
+motionButton.type = "button";
+motionButton.dataset.do = "motion";
 function setMotion() {
   signal.classList.toggle("still", paused);
-  const control = q("vp-motion");
+  const control = motionButton;
   control.innerHTML = icon(paused ? "play" : "pause");
   control.setAttribute(
     "aria-label",
@@ -497,7 +505,7 @@ function home() {
         ". Жастарға жаңа кітаптарды таныстыру керек.|Книжная ярмарка в Алматы. Познакомьте молодых читателей с новинками.|An Almaty book fair introducing new releases to young readers.",
   );
   root.innerHTML =
-    '<div class="horizon"><button type="button" id="vp-motion" data-do="motion"></button><div class="vp-create"><h1>' +
+    '<div class="horizon"><div class="vp-create"><h1>' +
     L(
       "Идеядан дайын промптқа|От идеи до готового промпта|From idea to ready-to-use prompt",
     ) +
@@ -576,6 +584,7 @@ function home() {
       "Идеяны жазыңыз немесе үлгіні бейімдеңіз. Промптты көшіріп, құралға өзіңіз қойыңыз. Файлдар автоматты жіберілмейді. Жобалар осы браузерде сақталады.|Выберите пример или опишите идею. Вставьте промпт в выбранный сервис сами. Файлы не передаются автоматически. Проекты хранятся в браузере.|Write an idea or adapt an example. Paste the prompt into the chosen tool. Files are never sent automatically. Projects stay in this browser.",
     ) +
     "</p></details>";
+  root.querySelector(".horizon").prepend(motionButton);
   setMotion();
   q("vp-text").dataset.example = example;
   stage();
@@ -1806,7 +1815,7 @@ q("language-choice").addEventListener("change", themeLabel);
 const chrome = q("url-field").querySelector("details");
 q("audit-form")
   .querySelector(".tabs")
-  .insertAdjacentHTML("beforeend", btn("chrome", "Chrome"));
+  .insertAdjacentHTML("beforeend", btn("chrome", '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14 4 6M15.5 14l-4.6 8"/></svg>Chrome',"","","aria-pressed=\"false\""));
 const chromeBtn = document.querySelector("[data-do=chrome]");
 chromeBtn.onclick = () => {
   document.querySelector("[data-mode=URL]").click();

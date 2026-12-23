@@ -1842,8 +1842,8 @@ body[data-theme="crimson"] {
   --signal-shade:linear-gradient(180deg,#090909 0%,#0c0409a1 25%,#31040c14 60%,#090909 100%),radial-gradient(ellipse 47% 70% at 50% 42%,#090709bf,transparent);
   --signal-flare:radial-gradient(ellipse at center,#f14c4c47,transparent 67%);
 }
-#vp-signal,#studio #vp-motion,body[data-page="home"][data-theme="crimson"]::before{display:none}
-body[data-page="home"][data-theme="crimson"] #vp-signal{
+#vp-signal,#studio #vp-motion,body[data-page][data-theme="crimson"]::before{display:none}
+body[data-page][data-theme="crimson"] #vp-signal{
  display:block;position:absolute;inset:0 0 auto;height:555px;overflow:clip;pointer-events:none;
  background:var(--wave-fallback);isolation:isolate
 }
@@ -1913,4 +1913,200 @@ body[data-page] #settings-dialog :is(h2,h3) {
 }
 body[data-page] #settings-dialog :is(button,select,label,p,small) {
   font-family: var(--font-ui) !important;
+}
+
+/* Keep navigation and content above one continuous, pauseable red backdrop. */
+body[data-theme="crimson"] :is(main.shell, #vp-footer, #studio-nav) {
+  position: relative;
+}
+body[data-theme="crimson"] #studio-nav {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+}
+body[data-theme="crimson"] #studio-nav #vp-lang {
+  background: var(--dim) !important;
+  border-radius: 24px;
+}
+body[data-theme="crimson"]:not([data-page="home"]) {
+  --signal-shade: linear-gradient(180deg,#090909 0%,#10040994 22%,#1e030668 58%,#090909 100%), radial-gradient(ellipse 42% 80% at 50% 29%,#090709d9,transparent);
+}
+body[data-theme="crimson"]:not([data-page="home"]) main.shell {
+  padding-top: clamp(16px, 2vw, 28px) !important;
+}
+body[data-theme="crimson"] #vp-trail:not(:empty) {
+  margin-bottom: 16px;
+  color: var(--mist);
+}
+#vp-trail #vp-motion {
+  display: none;
+  margin-left: auto;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--mist);
+  background: var(--veil);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-theme="crimson"] #vp-trail #vp-motion { display: grid }
+}
+#vp-trail #vp-motion:hover { color: var(--accent); border-color: currentColor }
+body[data-theme="crimson"] :is(#settings-dialog[open], #studio-modal.vp-library[open]),
+body[data-theme="crimson"] #settings-dialog :is(.settings-inner, .settings-header, .settings-footer) {
+  background: transparent !important;
+}
+body[data-theme="crimson"] :is(#settings-dialog[open], #studio-modal.vp-library[open])::backdrop {
+  background: linear-gradient(#090909ed,#09090999 220px,#090909 555px),
+              url("./signal.jpg") center 45% / cover no-repeat, #090909;
+  filter: hue-rotate(144deg) saturate(1.55) brightness(.8) contrast(1.25);
+}
+body[data-theme="crimson"] #settings-dialog .note {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+body[data-theme="crimson"] #academic .hero p { margin-inline: 0; max-width: none }
+body[data-theme="crimson"] #vp-list .vp-project,
+body[data-theme="crimson"][data-page="result"] #studio #vp-output,
+body[data-theme="crimson"] #academic .hero {
+  background: #111112f5 !important;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 2.3vw, 32px);
+}
+body[data-theme="crimson"] #vp-list .vp-project { margin: 10px 0; padding: 12px 18px }
+
+/* Audit */
+body[data-page] #audit .audit-intro {
+  background: transparent !important;
+  margin: 0 auto clamp(22px, 2.2vw, 30px);
+  padding: 0;
+}
+body[data-page] #audit .audit-intro h1 {
+  font-family: var(--font-head) !important;
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem) !important;
+  line-height: 1.14;
+  letter-spacing: -.035em !important;
+  font-weight: 800;
+  margin: 0;
+}
+body[data-page] #audit .audit-intro p {
+  font-size: clamp(.94rem, 1.25vw, 1.02rem);
+  line-height: 1.55;
+  max-width: 560px;
+  text-wrap: balance;
+  margin: 12px auto 0;
+}
+body[data-theme="crimson"] #audit .audit-intro p { color: var(--mist) !important }
+body[data-page] #audit:not(.has-results) .layout {
+  width: min(100%, 760px);
+  max-width: none;
+  margin-inline: auto;
+}
+body[data-page] #audit .input-card {
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 22px;
+}
+body[data-theme="crimson"] #audit .input-card {
+  background: #151415fa !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 16px 52px #0700016b;
+}
+body[data-page] #audit #audit-form .tabs {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
+  margin: 0 0 20px;
+}
+body[data-theme="crimson"] #audit #audit-form .tabs {
+  background: var(--background) !important;
+  border: 1px solid var(--border);
+}
+body[data-page] #audit #audit-form .tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 11px;
+  font-size: clamp(.82rem,1.1vw,.95rem);
+  line-height: 1.2;
+  font-weight: 600;
+  min-width: 0;
+  padding: 8px 2px;
+  min-height: 46px;
+}
+#audit-form .tabs svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+body[data-theme="crimson"] #audit #audit-form .tabs button:not(.active) {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+body[data-theme="crimson"] #audit #audit-form .tabs button:not(.active):hover {
+  background: var(--dim) !important;
+  color: white !important;
+}
+body[data-page] #audit #audit-form .label {
+  font-size: .9rem;
+  font-weight: 600;
+  margin: 18px 0 8px;
+  background: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+body[data-theme="crimson"] #audit #audit-form .label span {
+  color: var(--muted) !important;
+  font-weight: 400;
+  font-size: .84rem;
+}
+body[data-theme="crimson"] #audit #audit-form :is(.urlbox, #goal, .drop) {
+  background: var(--background) !important;
+  box-shadow: none !important;
+  border-color: var(--border) !important;
+  border-radius: 12px;
+}
+body[data-theme="crimson"] #audit #audit-form :is(.urlbox, #goal, .drop):focus-within {
+  border-color: var(--ring) !important;
+}
+body[data-theme="crimson"] #audit #audit-form #url {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body[data-theme="crimson"] #audit #audit-form :is(input, textarea)::placeholder {
+  color: #aaa5a9 !important;
+  opacity: 1;
+}
+body[data-page] #audit #audit-form :is(#url, #goal) {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+body[data-page] #audit #audit-form #goal { height: 80px; min-height: 72px; padding: 12px 14px }
+body[data-theme="crimson"] #audit #submit {
+  margin-top: 18px;
+  font-size: 1rem;
+  font-weight: 650;
+  border-radius: 12px;
+  box-shadow: none !important;
+  min-height: 50px;
+}
+body[data-theme="crimson"] #audit #submit:hover { background: var(--hover) !important }
+body[data-page] #audit #audit-form .micro { display: none }
+@media(max-width:600px) {
+  body[data-page] #audit #audit-form .tabs button { flex-direction: column; gap: 5px; font-size: .79rem }
+  body[data-page] #audit #audit-form .label { flex-wrap: wrap; gap: 6px }
+  body[data-page] #audit #audit-form #goal { height: 96px }
 }
