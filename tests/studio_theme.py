@@ -34,10 +34,12 @@ def exercise(page):
     click("settings")
     page.select_option("#theme-choice", "studio")
     page.keyboard.press("Escape")
+    page.wait_for_url("**/#/home")
     assert reload() == "studio"
     click("settings")
     page.select_option("#theme-choice", "crimson")
     page.keyboard.press("Escape")
+    page.wait_for_url("**/#/home")
     page.emulate_media(reduced_motion="no-preference")
     for key in ("ideas", "tools", "academic", "home", "audit"):
         click(key)
@@ -70,6 +72,7 @@ def exercise(page):
         assert "signal.jpg" in page.locator(selector).evaluate(
             "el=>getComputedStyle(el,'::backdrop').backgroundImage")
         page.keyboard.press("Escape")
+        page.wait_for_url("**/#/audit")
     assert not errors, errors
     print("Theme migration, saved choice, backdrop, motion, translations and tabs passed.")
 
