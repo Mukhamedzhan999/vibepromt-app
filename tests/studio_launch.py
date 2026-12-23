@@ -33,7 +33,9 @@ with sync_playwright() as p:
     assert tab.url.endswith('#/home')
     assert tab.locator('#vp-signal').is_visible()
     assert 'radial-gradient' in tab.locator('#vp-signal').evaluate('el=>getComputedStyle(el).backgroundImage')
-    assert tab.locator('#vp-motion').is_hidden()
+    assert tab.locator('#vp-motion').count() == 0
+    assert tab.locator('#vp-signal').evaluate(
+        "el=>getComputedStyle(el,'::before').animationName") == 'none'
     assert not errors, errors
     print('Launch, logo, local fonts, Studio route and background fallback passed',round(timing),'ms')
     browser.close()

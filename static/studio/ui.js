@@ -358,10 +358,6 @@ function navbar() {
           }[page] || projects,
         ) +
         "</span>";
-  if (page !== "home") {
-    trail.append(motionButton);
-    setMotion();
-  }
   if (!trail.isConnected) {
     root.before(trail);
     trail.onclick = action;
@@ -479,24 +475,6 @@ const signal = document.createElement("div");
 signal.id = "vp-signal";
 signal.setAttribute("aria-hidden", "true");
 nav.before(signal);
-let paused = read("vp-signal-paused", false) === true;
-const motionButton = document.createElement("button");
-motionButton.id = "vp-motion";
-motionButton.type = "button";
-motionButton.dataset.do = "motion";
-function setMotion() {
-  signal.classList.toggle("still", paused);
-  const control = motionButton;
-  control.innerHTML = icon(paused ? "play" : "pause");
-  control.setAttribute(
-    "aria-label",
-    L(
-      paused
-        ? "Фонды қозғалту|Запустить анимацию фона|Play background animation"
-        : "Фон қозғалысын тоқтату|Остановить анимацию фона|Pause background animation",
-    ),
-  );
-}
 function home() {
   const example = L(
     examples[modeId] ||
@@ -584,8 +562,6 @@ function home() {
       "Идеяны жазыңыз немесе үлгіні бейімдеңіз. Промптты көшіріп, құралға өзіңіз қойыңыз. Файлдар автоматты жіберілмейді. Жобалар осы браузерде сақталады.|Выберите пример или опишите идею. Вставьте промпт в выбранный сервис сами. Файлы не передаются автоматически. Проекты хранятся в браузере.|Write an idea or adapt an example. Paste the prompt into the chosen tool. Files are never sent automatically. Projects stay in this browser.",
     ) +
     "</p></details>";
-  root.querySelector(".horizon").prepend(motionButton);
-  setMotion();
   q("vp-text").dataset.example = example;
   stage();
   grid();
@@ -1563,14 +1539,6 @@ function action(e) {
     continuation = null;
     modal.close();
     run?.();
-    return;
-  }
-  if (a === "motion") {
-    paused = !paused;
-    setMotion();
-    try {
-      localStorage.setItem("vp-signal-paused", JSON.stringify(paused));
-    } catch {}
     return;
   }
   if (a === "example") {

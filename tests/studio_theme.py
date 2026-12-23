@@ -44,11 +44,9 @@ def exercise(page):
     for key in ("ideas", "tools", "academic", "home", "audit"):
         click(key)
         assert page.locator("#vp-signal").is_visible(), key
-        assert page.locator("#vp-motion:visible").count() == 1, key
-        click("motion")
-        assert page.locator("#vp-signal.still").count() == 1, key
-        click("motion")
-        assert page.locator("#vp-signal.still").count() == 0, key
+        assert page.locator("#vp-motion, [data-do=motion]").count() == 0, key
+        assert page.locator("#vp-signal").evaluate(
+            "el=>getComputedStyle(el,'::before').animationPlayState") == "running", key
     assert page.evaluate("""async () => {
       const bg = getComputedStyle(document.querySelector('#vp-signal'), '::before');
       const img = new Image();

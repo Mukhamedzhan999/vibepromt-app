@@ -1842,7 +1842,7 @@ body[data-theme="crimson"] {
   --signal-shade:linear-gradient(180deg,#090909 0%,#0c0409a1 25%,#31040c14 60%,#090909 100%),radial-gradient(ellipse 47% 70% at 50% 42%,#090709bf,transparent);
   --signal-flare:radial-gradient(ellipse at center,#f14c4c47,transparent 67%);
 }
-#vp-signal,#studio #vp-motion,body[data-page][data-theme="crimson"]::before{display:none}
+#vp-signal,body[data-page][data-theme="crimson"]::before{display:none}
 body[data-page][data-theme="crimson"] #vp-signal{
  display:block;position:absolute;inset:0 0 auto;height:555px;overflow:clip;pointer-events:none;
  background:var(--wave-fallback);isolation:isolate
@@ -1860,22 +1860,11 @@ body[data-page][data-theme="crimson"] #vp-signal{
  background-size:100% 100%,60% 95%;background-repeat:no-repeat;
  animation:signal-light 15s ease-in-out infinite alternate;
 }
-#vp-signal.still::before,#vp-signal.still::after{animation-play-state:paused}
 @keyframes signal-drift{from{transform:scale(1.04)}to{transform:scale(1.19) translate(-3%,3%)}}
 @keyframes signal-light{from{background-position:center,-70% center}to{background-position:center,170% center}}
 body[data-theme="crimson"] #studio .horizon{position:relative}
-body[data-theme="crimson"] #studio #vp-motion{
- display:grid;position:absolute;bottom:18px;right:0;place-items:center;
- width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--veil);color:var(--mist);padding:0
-}
-#studio #vp-motion:hover{color:var(--accent);border-color:var(--accent)}
-@media(max-width:1000px){
- body[data-theme="crimson"] #studio .horizon{padding-bottom:62px}
- body[data-theme="crimson"] #studio #vp-motion{bottom:10px}
-}
 @media(prefers-reduced-motion:reduce){
  #vp-signal::before,#vp-signal::after{animation:none}
- body[data-theme="crimson"] #studio #vp-motion{display:none}
 }
 
 #studio-nav .wordmark {
@@ -1915,7 +1904,7 @@ body[data-page] #settings-dialog :is(button,select,label,p,small) {
   font-family: var(--font-ui) !important;
 }
 
-/* Keep navigation and content above one continuous, pauseable red backdrop. */
+/* Keep navigation and content above one continuous, red backdrop. */
 body[data-theme="crimson"] :is(main.shell, #vp-footer, #studio-nav) {
   position: relative;
 }
@@ -1938,23 +1927,6 @@ body[data-theme="crimson"] #vp-trail:not(:empty) {
   margin-bottom: 16px;
   color: var(--mist);
 }
-#vp-trail #vp-motion {
-  display: none;
-  margin-left: auto;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  color: var(--mist);
-  background: var(--veil);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  padding: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  body[data-theme="crimson"] #vp-trail #vp-motion { display: grid }
-}
-#vp-trail #vp-motion:hover { color: var(--accent); border-color: currentColor }
 body[data-theme="crimson"] :is(#settings-dialog[open], #studio-modal.vp-library[open]),
 body[data-theme="crimson"] #settings-dialog :is(.settings-inner, .settings-header, .settings-footer) {
   background: transparent !important;
